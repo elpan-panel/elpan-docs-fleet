@@ -1,0 +1,34 @@
+---
+title: Observability
+description: "One server that receives the metrics of every Elpan server, alerts on them, and checks each server from outside: what it does, and setting it up."
+sidebar:
+  order: 0
+---
+
+import CategoryIndex from '../../../../src/components/CategoryIndex.astro';
+
+One machine that every server reports to, that checks each of them from
+outside, and that tells you when something is wrong.
+
+```mermaid
+flowchart LR
+    A["srv1"] -->|metrics| O["Observability server<br/>storage, alerts, Grafana"]
+    B["srv2"] -->|metrics| O
+    O -.->|checks from outside| A
+    O -.->|checks from outside| B
+    O -->|alerts| Y["You"]
+```
+
+The two directions answer different questions. What a server sends is its own
+account of itself: disk space, failed units, overdue backups, the mail queue.
+The checks from outside find what the server can't know: a closed port, a
+certificate that never reached the visitor, an address on a blocklist, and that
+it is gone.
+
+A server sends numbers about itself, and never your customers' logs, mail or
+passwords. It does send the host names of the certificates it serves, your
+customers' domains among them. [What the server
+emits](docset:admin/operations/telemetry#what-the-server-emits) has the whole
+list.
+
+<CategoryIndex />

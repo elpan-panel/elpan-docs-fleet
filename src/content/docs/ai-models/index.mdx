@@ -1,0 +1,47 @@
+---
+title: AI models
+description: "One LiteLLM proxy for the AI of every server: when you need it, how a server and the proxy divide the work, and setting it up."
+sidebar:
+  order: 0
+---
+
+import CategoryIndex from '../../../../src/components/CategoryIndex.astro';
+
+One LiteLLM proxy between your servers and the AI providers. It holds the
+providers' keys, decides which model does which job, and counts what each
+server spends.
+
+The AI on a server, the assistant and AI Site Builder, never names a model. It
+asks for a *purpose*, such as `elpan/assistant`, and the proxy answers with the
+model you put behind it:
+
+```mermaid
+flowchart LR
+    A["srv1"] -->|"its own key"| P["LiteLLM proxy<br/>purpose → model"]
+    B["srv2"] -->|"its own key"| P
+    P -->|"your key"| X["Anthropic"]
+    P -->|"your key"| Y["OpenRouter, ..."]
+```
+
+## When you need it
+
+| | Direct, without a proxy | With the proxy |
+| --- | --- | --- |
+| The provider's key | On every server | On the proxy only |
+| Change a model or replace a key | On every server | Once |
+| A limit for a whole server | At the provider, with a key for each server | A budget on the server's key |
+| Cut one server off | Revoke its key at the provider | Revoke its key on the proxy |
+| When it fails | The server alone has no AI | No server has AI |
+
+Without the proxy you can still give every server the same models, by
+importing [one YAML file](docset:admin/ai-features/ai-models#many-servers-yaml)
+into each. For two or three servers that is less to run.
+
+## Who limits what
+
+Each server meters its own accounts: [the account's
+budget](docset:admin/ai-features/ai-assistant#the-budget) is set there and
+stops the assistant there. The proxy sets the price of each call. A budget on
+the proxy is a second limit, for a whole server.
+
+<CategoryIndex />
