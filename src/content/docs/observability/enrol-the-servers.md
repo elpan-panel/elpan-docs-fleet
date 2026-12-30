@@ -96,7 +96,7 @@ proxy](../ai-models/run-the-proxy.md), can be watched too. Their entry has no
 the entry and `./obsctl render` are enough. For the metrics of the host, there
 is an agent in `examples/generic-host/`; the repository's README has the steps.
 
-A [DNS cluster](docset:admin/dns-and-addresses/dns-cluster/monitor-the-cluster)
+A [DNS cluster](../dns-cluster/monitor-the-cluster.md)
 is an entry of its own with `dns_cluster: true`, and its primary reports for all
 of it.
 

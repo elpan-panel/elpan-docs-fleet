@@ -115,7 +115,7 @@ its own, such as `support@notices.kerinci-data.test`.
 This step is optional. On the **Nameservers** tab, add two to four names such
 as `ns1.kerinci-data.test`. A nameserver has to point at the machine that
 answers for the server's domains. Without a [DNS
-cluster](docset:admin/dns-and-addresses/dns-cluster/) that is the server
+cluster](../dns-cluster/index.md) that is the server
 itself, so each server needs names of its own, such as `ns1` and `ns2` for the
 first and `ns3` and `ns4` for the second.
 

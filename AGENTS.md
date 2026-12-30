@@ -3,8 +3,8 @@
 The fleet manager docs of Elpan (Astro and Starlight), served at
 <https://elpan.io/docs/fleet/>. The reader is a *fleet manager*: whoever is
 responsible for several Elpan servers together, and for what is shared by
-them: the brand their customers see, the docs they publish, the LLM proxy and
-the observability server.
+them: the brand their customers see, the docs they publish, the LLM proxy, the
+observability server, the DNS cluster and the billing system.
 elpan-website builds and publishes them with Elpan's brand (its README,
 "The documentation sets"). The repository itself is a standalone site that
 licensees fork and white-label (CC BY 4.0; `README.md`, "White-labeling",
@@ -17,7 +17,8 @@ broken most often:
   server, a screen of the admin app, a command's options, is the server
   operator docs' (`elpan-docs-admin`): link there with `docset:admin/…`. A
   page here says what changes when there is more than one server: what to set
-  up once, what to repeat, and what goes wrong between them.
+  up once, what to repeat, and what goes wrong between them. The exceptions
+  are the DNS cluster and billing systems, which are here in full (STYLE.md).
 - **The stacks' READMEs are the reference.** elpan-llm-proxy and
   elpan-observability document every command, file and variable in their own
   `README.md`. The pages here take the reader from nothing to a working

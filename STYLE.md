@@ -2,7 +2,9 @@
 
 These docs cover **running several Elpan servers as one fleet**: putting them
 under one brand, publishing the docs under that brand, giving every server's
-AI one LiteLLM proxy, and watching all of them from one observability server.
+AI one LiteLLM proxy, watching all of them from one observability server,
+answering for their domains from a DNS cluster, and connecting a billing
+system.
 
 The reader is responsible for more than one server, usually at a hosting
 company. They know Linux, DNS and containers, and have a root shell on every
@@ -28,6 +30,10 @@ belongs here:
 - a setting that has to be the same on every server, and how to get it there;
 - what differs from server to server where the reader expects one answer;
 - what one machine's failure does to all the servers.
+
+The DNS cluster and billing systems are here in full, though one server can
+use them too: they stand beside the servers and usually serve all of them. The
+server operator docs link here and don't explain them.
 
 ### Nothing only the developers need
 

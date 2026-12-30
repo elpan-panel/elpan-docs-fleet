@@ -1,6 +1,6 @@
 ---
 title: Elpan for fleet managers
-description: "For whoever runs several Elpan servers: putting them under one brand, publishing the docs under it, one LiteLLM proxy for the AI of every server, and one place to watch them all from."
+description: "For whoever runs several Elpan servers: putting them under one brand, publishing the docs under it, one LiteLLM proxy for the AI of every server, one place to watch them all from, a DNS cluster that answers for their domains, and a billing system that creates the accounts."
 sidebar:
   order: 1
 ---
@@ -18,11 +18,14 @@ what you add around them:
 | [Your brand](./your-brand/index.mdx) on every server, and on a copy of the docs | Customers who see one company, whichever server they are on | They see Elpan |
 | [One LiteLLM proxy](./ai-models/index.mdx) | The AI providers' keys in one place, a budget for each server, and a model changed for all of them at once | Each server calls the provider with a key of its own |
 | [An observability server](./observability/index.mdx) | Metrics, alerts and dashboards of every server, and checks from outside | You learn that a server is down from its customers |
+| [A DNS cluster](./dns-cluster/index.md) | The domains of all your servers answered from other machines, so that they go on resolving while their own server is down | Each server answers for its own domains, and they are gone when it is |
+| [A billing system](./billing-systems.md), such as WHMCS | Accounts created, suspended and deleted on every server as orders and invoices say | You do it by hand on each |
 
 They don't depend on each other, so start with any of them. The proxy and the
 observability server are each a small machine of their own. Neither is in the
 path of your customers' sites and mail, which go on working while one of them
-is down.
+is down. The DNS cluster is: its secondaries answer for your customers'
+domains, so it has two of them at least.
 
 :::note[Reference implementations]
 The proxy and the observability server are not part of the platform. An Elpan
@@ -35,14 +38,11 @@ ones Elpan's authors run, made to be extended without changing their files.
 
 These are in the server operator docs:
 
-- [A DNS cluster](docset:admin/dns-and-addresses/dns-cluster/) answers for
-  the domains of all your servers from other machines, so that they go on
-  resolving while their own server is down.
 - [`elpanctl` from another
   machine](docset:admin/getting-started/elpanctl#from-another-machine) drives
   any of your servers with a profile, a file with its address and an API key.
-- [The server API and webhooks](docset:admin/integrations/) connect one
-  billing system to all of them.
+- [The server API and webhooks](docset:admin/integrations/) connect
+  programs of your own to each of them.
 - [Domain moves](docset:admin/accounts/domain-moves) and [account
   moves](docset:admin/accounts/account-moves-and-holds) take customers from
   one server to another.
