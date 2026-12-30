@@ -1,13 +1,14 @@
 ---
 title: White-label a server
-description: "Replacing Elpan's brand with yours for a server's own customers: hiding the product, hostnames, brand, theme, mail sender and nameservers, what has to differ from server to server, and what still shows the product's name."
+description: "Replacing Elpan's brand with yours on every server: one theme file and a loop that applies it, hiding the product, hostnames, mail sender and nameservers, what has to differ from server to server, and what still shows the product's name."
 sidebar:
   order: 1
 ---
 
 Your own customers on a server see Elpan's name and logo until you give them
-yours. Every server keeps its own copy of these settings, so you go through
-the steps once on each.
+yours. Every server keeps its own copy of these settings. Your name, logo and
+colours are one file that a loop puts on all of them; the hostnames, the mail
+sender and the nameservers you set up on each.
 
 Your customers belong to the server's [default
 provider](docset:admin/providers/default-provider), named `server` unless you
@@ -24,7 +25,7 @@ its own, and customers have to know which one is theirs:
 | | `srv1` | `srv2` |
 | --- | --- | --- |
 | **Control panel** | `panel1.kerinci-data.test` | `panel2.kerinci-data.test` |
-| **Sign-in and brand** | `accounts1.kerinci-data.test` | `accounts2.kerinci-data.test` |
+| **Sign-in pages** | `accounts1.kerinci-data.test` | `accounts2.kerinci-data.test` |
 
 They can't be the server's hostname or a name below it, such as
 `panel.srv1.kerinci-data.test`.
@@ -46,9 +47,10 @@ elpanctl provider edit server --customers-see-product=off
 ```
 
 From then on they see a plain panel named "Control Panel", without the
-product's name, version or license. This is the one step you can do on all
-servers at once, with a
-[profile](docset:admin/getting-started/elpanctl#from-another-machine) for each:
+product's name, version or license. To do it on all servers at once, from one
+machine, make a
+[profile](docset:admin/getting-started/elpanctl#from-another-machine) for each,
+with an `all:readwrite` key:
 
 ```bash
 for profile in profiles/*.json; do
@@ -56,15 +58,13 @@ for profile in profiles/*.json; do
 done
 ```
 
-The steps that follow have no command. Do them in the admin app.
-
 ### 2. Add the hostnames
 
-On the **Hostnames** tab, add a **Control panel** and a **Sign-in and brand**
-hostname, and the database tools' if you want them. The tab gives the DNS
-records for each, and the server orders the certificates. [How a name is
-checked](docset:admin/providers/white-label#hostnames) is in the server
-operator docs.
+This has no command. On the **Hostnames** tab, add a **Control panel** and a
+**Sign-in pages** hostname, and the database tools' if you want them. The
+tab gives the DNS records for each, and the server orders the certificates.
+[How a name is checked](docset:admin/providers/white-label#hostnames) is in the
+server operator docs.
 
 :::caution[Customers move with the hostname]
 Once the **Control panel** hostname is in use, your customers can sign in only
@@ -74,20 +74,50 @@ they made at it. On a server that already has customers, tell them first.
 
 ### 3. Set the brand
 
-On the **Brand** tab, set your name, logos, footer and theme, which need the
-**Sign-in and brand** hostname in use, then your support contact and the
-**Help link**. The help link is where your [copy of the
-docs](./publish-the-docs.md) goes. Keep the image files and the theme's colours
-together somewhere: you'll enter the same ones on the next server.
+A *theme* is your name, logo and wordmark with the colours, corners and fonts.
+Make it once, on the **Appearance** page of one server's admin app, where a
+preview shows the colours before you save. It needs a name: without one the
+images don't show. Then export it, on that server or with its profile:
 
-### 4. Set the server's theme
+```bash
+elpanctl --profile=profiles/srv1.json server theme show --format=json > theme.json
+```
 
-[**Appearance**](docset:admin/operations/appearance) sets the colours and
-fonts of everything that has no theme of its own: the admin app, the provider
-panel, and the panels of providers without a brand. It changes neither the
-name nor the logo there.
+The images are inside the file, so it is all you have to keep. Apply it twice
+on every server, since the server and its default provider each have a theme:
 
-### 5. Send the panel's mail from your address
+```bash
+for profile in profiles/*.json; do
+  elpanctl --profile="$profile" server theme set theme.json
+  elpanctl --profile="$profile" provider theme set server theme.json
+done
+```
+
+- **The server's** is on the admin app, the provider panel, the splash page and
+  the sign-in page of the server's own account panel.
+- **The provider's** is what your customers see. With the product hidden, the
+  server's name and logo don't reach them, only its colours, corners and fonts.
+
+When the brand changes, change the file and run the loop again. It replaces
+what somebody changed by hand on one server.
+
+:::caution[Other providers' customers get your colours]
+A hosting provider on the server that has set no colours of its own shows
+yours to its customers. Once they are signed in it doesn't show them your name
+and logo, unless **Its customers see the product** is on for it.
+[What falls back](docset:admin/operations/appearance#when-a-provider-has-its-own)
+is in the server operator docs.
+:::
+
+A theme can name a font that one server doesn't have. That server then uses
+the standard font, so install the same [font
+packages](docset:admin/operations/appearance#the-editor) on all of them.
+
+The rest of the brand is on the default provider's **Brand** tab on each server:
+the **Footer** of its sign-in pages, the support contact and the **Help link**,
+which is where your [copy of the docs](./publish-the-docs.md) goes.
+
+### 4. Send the panel's mail from your address
 
 On the **Mail Sender** tab, set an address such as
 `support@kerinci-data.test`. You can use the same one on every server. Its
@@ -110,7 +140,7 @@ domain's mail. Before you get there, give some servers a sender on a domain of
 its own, such as `support@notices.kerinci-data.test`.
 :::
 
-### 6. Use your own nameservers
+### 5. Use your own nameservers
 
 This step is optional. On the **Nameservers** tab, add two to four names such
 as `ns1.kerinci-data.test`. A nameserver has to point at the machine that
@@ -122,17 +152,16 @@ first and `ns3` and `ns4` for the second.
 ## Check it
 
 Sign in as a customer would, at the new hostname, and look at the sign-in
-page, the panel, its **About** page and the **Help** entry in its menu. Do the
-same on each server.
+page, the panel, its **About** page and the **Help** entry in its menu. Then
+open the server's own hostname and the admin app. Do the same on each server.
 
 ## What still shows the product
 
 Tell your support staff about these:
 
-- **The server's own hostname and bare IP addresses** open a splash page with
-  Elpan's logo and the state of the license.
-- **The admin app and the provider panel** carry Elpan's name. They are for
-  you and your providers' staff.
+- **The admin app** names Elpan on its **License** and **About** pages and in
+  its notices about the license, and so does the mail a server sends to its
+  operator.
 - **The AI Assistant** knows which platform it works on, and can name it to a
   customer who asks.
 - **Mail written in webmail** has a `User-Agent: Elpan Webmail` header.
