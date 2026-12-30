@@ -72,10 +72,10 @@ them at your own copies of those sets, or remove a set you do not publish: its
 links are then shown as text, without a link.
 
 **The credit.** The licence asks for credit. The footer of every page gives
-it ("Based on the Elpan documentation by PT Elpan Solusi Digital, licensed
-under CC BY 4.0", `src/components/Footer.astro`); keep that line, or give
-the same credit in another reasonable way. The licence covers the text, not
-the Elpan name or logo.
+it ("Based on the Elpan documentation, licensed under CC BY 4.0",
+`src/components/Footer.astro`); keep that line, or give the same credit in
+another reasonable way. The licence covers the text, not the Elpan name or
+logo.
 
 **The pages.** Change any page you like; the fewer you change, the fewer
 conflicts when you take our updates. These docs are for whoever runs a fleet of

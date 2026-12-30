@@ -167,11 +167,11 @@ domains.
 
 ## Give the credit
 
-The footer of every page says "Based on the Elpan documentation by PT Elpan
-Solusi Digital, licensed under CC BY 4.0". Keep it, or give the same credit
-elsewhere, for example on a page about the site. It names the product, so a
-customer who reads that line learns what your servers run. The licence covers
-the text, not the name or logo of Elpan.
+The footer of every page says "Based on the Elpan documentation, licensed under
+CC BY 4.0". Keep it, or give the same credit elsewhere, for example on a page
+about the site. It names the product, so a customer who reads that line learns
+what your servers run. The licence covers the text, not the name or logo of
+Elpan.
 
 ## Take updates
 
