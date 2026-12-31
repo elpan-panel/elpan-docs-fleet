@@ -1,6 +1,6 @@
 ---
 title: Publish the docs under your brand
-description: "Building Elpan's documentation sets as your own help site: which sets to publish, one brand directory for all of them, a build script, where to host the result, linking to it from every server, the credit the licence asks for, and taking updates."
+description: "Building Elpan's documentation sets as your own help site: which sets to publish, one brand directory for all of them, made from your theme file, a build script, where to host the result, linking to it from every server, the credit the licence asks for, and taking updates."
 sidebar:
   order: 2
 ---
@@ -31,7 +31,8 @@ don't publish becomes plain text.
 ## Get the sources
 
 You need git and Node.js 22.12 or newer, on your own computer or a build
-machine.
+machine. The screenshots are drawn while the docs are built, with a copy of
+Chromium that the build script below downloads.
 
 ```bash
 mkdir help && cd help
@@ -46,17 +47,21 @@ The brand is one directory beside the clones, used for all the sets:
 ```
 help/
 ├── brand/
-│   ├── brand.mjs
-│   ├── brand.css
-│   ├── logo.svg
-│   └── public/
-│       └── favicon.svg
+│   ├── theme.json
+│   └── brand.mjs
 ├── elpan-docs-account/
 └── elpan-docs-user/
 ```
 
-`brand/brand.mjs` has the names and the links. It is JavaScript, so it can give
-each set its own title:
+`brand/theme.json` is [the theme you gave your
+servers](./white-label-a-server.md#3-set-the-brand), the same file. The site
+takes its name, logo, favicon and accent colour from it, and the screenshots
+of the control panel are drawn in its colours, corners and fonts, with your
+name and logo in them. When your brand changes, replace the file and build
+again.
+
+`brand/brand.mjs` has the rest. It is JavaScript, so it can give each set its
+own title:
 
 ```js
 const titles = {
@@ -67,8 +72,6 @@ const set = process.env.DOCS_BASE.split('/').filter(Boolean).pop();
 
 export default {
   title: titles[set],
-  favicon: '/favicon.svg',
-  logo: {src: './logo.svg', alt: 'Kerinci Data'},
   // Where each set you publish is. Leave out the others.
   docSets: {
     account: '/account/',
@@ -77,19 +80,15 @@ export default {
 };
 ```
 
-`brand/brand.css` has the colours and fonts, as
-[Starlight's custom properties](https://starlight.astro.build/guides/css-and-tailwind/):
+What you set there wins over the theme. For anything else about the site's
+look, add a `brand/brand.css`, with
+[Starlight's custom properties](https://starlight.astro.build/guides/css-and-tailwind/)
+or styles of your own. It changes the site, not the screenshots.
 
-```css
-:root {
-  --sl-color-accent: #0f766e;
-  --sl-color-accent-high: #99f6e4;
-}
-:root[data-theme='light'] {
-  --sl-color-accent: #0f766e;
-  --sl-color-accent-high: #134e4a;
-}
-```
+If your theme names a font from a [font
+package](docset:admin/providers/white-label#the-theme-editor), copy the font's
+directory from `/usr/lib/elpan/fonts/fonts.d/elpan/` on a server to `brand/fonts/`. Without it
+the build warns, and the screenshots have the standard font.
 
 The `src/brand/brand.mjs` of each repository lists the other options, such as
 separate logos for light and dark, and icon links in the header.
@@ -124,6 +123,7 @@ for set in account user; do
   (
     cd "elpan-docs-$set"
     npm ci
+    npx playwright install chromium
     DOCS_SITE=https://help.kerinci-data.test DOCS_BASE="/$set/" \
       DOCS_BRAND="$help/brand" npm run build
   )
@@ -172,6 +172,9 @@ CC BY 4.0". Keep it, or give the same credit elsewhere, for example on a page
 about the site. It names the product, so a customer who reads that line learns
 what your servers run. The licence covers the text, not the name or logo of
 Elpan.
+
+The screenshots have a licence of their own: you may publish them as part of
+the docs, but not use the saved pages they are made from for anything else.
 
 ## Take updates
 
