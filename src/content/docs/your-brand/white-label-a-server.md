@@ -1,13 +1,13 @@
 ---
 title: White-label a server
-description: "Replacing Elpan's brand with yours on every server: one theme file and a loop that applies it, hiding the product, hostnames, mail sender and nameservers, what has to differ from server to server, and what still shows the product's name."
+description: "Replacing Elpan's brand with yours on every server: one theme file and the loops that apply it, hiding the product, hostnames, mail sender and nameservers, what has to differ from server to server, and what still shows the product's name."
 sidebar:
   order: 1
 ---
 
 Your own customers on a server see Elpan's name and logo until you give them
 yours. Every server keeps its own copy of these settings. Your name, logo and
-colours are one file that a loop puts on all of them; the hostnames, the mail
+colours are one file that you copy to all of them; the hostnames, the mail
 sender and the nameservers you set up on each.
 
 Your customers belong to the server's [default
@@ -75,21 +75,25 @@ they made at it. On a server that already has customers, tell them first.
 ### 3. Set the brand
 
 A *theme* is your name, logo and wordmark with the colours, corners and fonts.
-Make it once, on the **Appearance** page of one server's admin app, where a
+Make it once, on the **Brand** tab of one server's default provider, where a
 preview shows the colours before you save. It needs a name: without one the
 images don't show. Then export it, on that server or with its profile:
 
 ```bash
-elpanctl --profile=profiles/srv1.json server theme show --format=json > theme.json
+elpanctl --profile=profiles/srv1.json provider theme show server --format=json > theme.json
 ```
 
-The images are inside the file, so it is all you have to keep. Apply it twice
-on every server, since the server and its default provider each have a theme:
+The images are inside the file, so it is all you have to keep. It goes to two
+places on every server, since the server and its default provider each have a
+theme. The provider's is set through the API, the server's is a file that you
+copy there as root:
 
 ```bash
 for profile in profiles/*.json; do
-  elpanctl --profile="$profile" server theme set theme.json
   elpanctl --profile="$profile" provider theme set server theme.json
+done
+for host in srv1.kerinci-data.test srv2.kerinci-data.test; do
+  scp theme.json root@"$host":/etc/elpan/theme/server.json
 done
 ```
 
@@ -98,8 +102,15 @@ done
 - **The provider's** is what your customers see. With the product hidden, the
   server's name and logo don't reach them, only its colours, corners and fonts.
 
-When the brand changes, change the file and run the loop again. It replaces
+When the brand changes, change the file and run the loops again. They replace
 what somebody changed by hand on one server.
+
+A new server can have the server's theme from its first page: publish the file
+on your website and give its URL to the installer, `--theme=<URL>`
+([The server's theme](docset:admin/operations/appearance#put-it-on-a-server)).
+That is enough for a server you hand over to somebody else to run: your brand
+is on its admin app, and its operator sets their own on the default provider.
+Until they do, their customers see yours.
 
 :::caution[Other providers' customers get your colours]
 A hosting provider on the server that has set no colours of its own shows
@@ -111,7 +122,7 @@ is in the server operator docs.
 
 A theme can name a font that one server doesn't have. That server then uses
 the standard font, so install the same [font
-packages](docset:admin/operations/appearance#the-editor) on all of them.
+packages](docset:admin/providers/white-label#the-theme-editor) on all of them.
 
 The rest of the brand is on the default provider's **Brand** tab on each server:
 the **Footer** of its sign-in pages, the support contact and the **Help link**,
