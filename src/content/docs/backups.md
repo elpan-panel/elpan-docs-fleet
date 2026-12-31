@@ -27,6 +27,9 @@ on one server. This page is about doing it for all of them.
 **A bucket for each server** keeps a stolen key to one server's backups. With
 one bucket for all, every server's key could read and overwrite the others'.
 
+That also keeps deduplication within one server: what accounts on two servers
+have in common is stored twice.
+
 **The maintenance host is the machine to guard.** It holds the keys that can
 delete the backups of every server. Don't make it an Elpan server, and let
 none of the servers sign in to it. It needs Docker or Podman, and little else.
@@ -34,7 +37,8 @@ none of the servers sign in to it. It needs Docker or Podman, and little else.
 ## Choose the storage
 
 For a fleet, take storage that can make a key that can't delete and that keeps
-old versions. [Compatible storage](docset:admin/backups/compatible-storage)
+old versions: the servers' [ransomware
+resistance](docset:admin/backups/ransomware-resistance) depends on both. [Compatible storage](docset:admin/backups/compatible-storage)
 lists the services and the software that do. With several servers, storage of
 your own can be cheaper than a service:
 
