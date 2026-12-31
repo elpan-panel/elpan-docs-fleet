@@ -4,7 +4,8 @@ The fleet manager docs of Elpan (Astro and Starlight), served at
 <https://elpan.io/docs/fleet/>. The reader is a *fleet manager*: whoever is
 responsible for several Elpan servers together, and for what is shared by
 them: the brand their customers see, the docs they publish, the LLM proxy, the
-observability server, the DNS cluster and the billing system.
+observability server, the DNS cluster, the storage and maintenance of the
+backups, and the billing system.
 elpan-website builds and publishes them with Elpan's brand (its README,
 "The documentation sets"). The repository itself is a standalone site that
 licensees fork and white-label (CC BY 4.0; `README.md`, "White-labeling",

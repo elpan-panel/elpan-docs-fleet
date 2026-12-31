@@ -3,8 +3,8 @@
 These docs cover **running several Elpan servers as one fleet**: putting them
 under one brand, publishing the docs under that brand, giving every server's
 AI one LiteLLM proxy, watching all of them from one observability server,
-answering for their domains from a DNS cluster, and connecting a billing
-system.
+answering for their domains from a DNS cluster, keeping their backups in one
+place, and connecting a billing system.
 
 The reader is responsible for more than one server, usually at a hosting
 company. They know Linux, DNS and containers, and have a root shell on every

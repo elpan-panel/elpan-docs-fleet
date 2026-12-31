@@ -3,7 +3,7 @@
 The fleet manager documentation for Elpan: white-labeling the servers,
 publishing the docs under your own brand, one LiteLLM proxy for the AI of
 every server, one place to watch them all from, a DNS cluster for their
-domains, and billing systems. Built with
+domains, their backups in one place, and billing systems. Built with
 [Astro](https://astro.build/) and
 [Starlight](https://starlight.astro.build/), published at
 <https://elpan.io/docs/fleet/>.

@@ -1,6 +1,6 @@
 ---
 title: Elpan for fleet managers
-description: "For whoever runs several Elpan servers: putting them under one brand, publishing the docs under it, one LiteLLM proxy for the AI of every server, one place to watch them all from, a DNS cluster that answers for their domains, and a billing system that creates the accounts."
+description: "For whoever runs several Elpan servers: putting them under one brand, publishing the docs under it, one LiteLLM proxy for the AI of every server, one place to watch them all from, a DNS cluster that answers for their domains, backups in one place, and a billing system that creates the accounts."
 sidebar:
   order: 1
 ---
@@ -19,6 +19,7 @@ what you add around them:
 | [One LiteLLM proxy](./ai-models/index.mdx) | The AI providers' keys in one place, a budget for each server, and a model changed for all of them at once | Each server calls the provider with a key of its own |
 | [An observability server](./observability/index.mdx) | Metrics, alerts and dashboards of every server, and checks from outside | You learn that a server is down from its customers |
 | [A DNS cluster](./dns-cluster/index.md) | The domains of all your servers answered from other machines, so that they go on resolving while their own server is down | Each server answers for its own domains, and they are gone when it is |
+| [Backups](./backups.md) in one storage, with one maintenance host | Every server's backups kept where the servers can't delete them, cleaned up by one job | A storage account and a job of its own for each |
 | [A billing system](./billing-systems.md), such as WHMCS | Accounts created, suspended and deleted on every server as orders and invoices say | You do it by hand on each |
 
 They don't depend on each other, so start with any of them. The proxy and the
