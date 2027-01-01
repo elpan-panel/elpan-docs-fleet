@@ -133,7 +133,7 @@ the key.
   calendar month (UTC; incoming and outgoing together unless
   [you set one of them](docset:admin/operations/bandwidth#what-bandwidth-is)), and
   its storage use and limit, and its bandwidth limit when that is one of a
-  month (`fixed:100G/P1M`),
+  month ([`anchored:100G/P1M`](./rate-limit-notation.md)),
   and its **Server Sync** lists the server's accounts to import.
 
 ### Plans
@@ -164,7 +164,7 @@ Three module settings sell [AI Site Builder](docset:admin/ai-features/site-build
 
 | Module setting | What |
 | --- | --- |
-| **AI Site Builder allowance** | The account's [allowance](docset:admin/ai-features/site-builder/allowance-and-credits#the-allowance), such as `fixed:4M/P30D` (4 MTOK in 30 days), `4M/P30D` (4 MTOK in any 30 days) or `200k/PT1H/4M` (4 MTOK saved up, 200 kTOK more each hour); `none` for none. |
+| **AI Site Builder allowance** | The account's [allowance](docset:admin/ai-features/site-builder/allowance-and-credits#the-allowance), in the [rate limit notation](./rate-limit-notation.md), such as `anchored:4M/P1M` (4 MTOK each calendar month), `fixed:4M/P30D` (4 MTOK in 30 days from the first use), `4M/P30D` (4 MTOK in any 30 days) or `200k/PT1H/4M` (4 MTOK saved up, 200 kTOK more each hour); `none` for none. |
 | **AI Site Builder starting credits (tokens)** | Credits the account is given once, such as `3M`; `0` for none. |
 | **AI Site Builder top-up validity** | Days a top-up's credits stay valid, 90 by default; blank for credits that never expire. |
 
